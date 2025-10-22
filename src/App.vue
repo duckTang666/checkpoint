@@ -248,9 +248,9 @@ const levels = [
     level: 1,
     name: "新手森林",
     enemies: [
-      { id: 1, name: "小树精", hp: 100, maxHp: 100, attack: 10, image: '/images/enemy_green.png' },
-      { id: 2, name: "草妖", hp: 120, maxHp: 120, attack: 12, image: '/images/enemy_blue.png' },
-      { id: 3, name: "花仙子", hp: 150, maxHp: 150, attack: 15, image: '/images/enemy_pink.png' }
+      { id: 1, name: "小树精", hp: 100, maxHp: 100, attack: 10, image: './images/enemy_green.png' },
+      { id: 2, name: "草妖", hp: 120, maxHp: 120, attack: 12, image: './images/enemy_blue.png' },
+      { id: 3, name: "花仙子", hp: 150, maxHp: 150, attack: 15, image: './images/enemy_pink.png' }
     ],
     rewardMultiplier: 1.0
   },
@@ -258,9 +258,9 @@ const levels = [
     level: 2,
     name: "黑暗洞穴",
     enemies: [
-      { id: 4, name: "洞穴蝙蝠", hp: 200, maxHp: 200, attack: 20, image: '/images/enemy_blue.png' },
-      { id: 5, name: "岩石怪", hp: 250, maxHp: 250, attack: 25, image: '/images/enemy_green.png' },
-      { id: 6, name: "熔岩巨兽", hp: 300, maxHp: 300, attack: 30, image: '/images/enemy_pink.png' }
+      { id: 4, name: "洞穴蝙蝠", hp: 200, maxHp: 200, attack: 20, image: './images/enemy_blue.png' },
+      { id: 5, name: "岩石怪", hp: 250, maxHp: 250, attack: 25, image: './images/enemy_green.png' },
+      { id: 6, name: "熔岩巨兽", hp: 300, maxHp: 300, attack: 30, image: './images/enemy_pink.png' }
     ],
     rewardMultiplier: 1.3
   },
@@ -268,9 +268,9 @@ const levels = [
     level: 3,
     name: "龙之巢穴",
     enemies: [
-      { id: 7, name: "幼龙", hp: 400, maxHp: 400, attack: 40, image: '/images/enemy_green.png' },
-      { id: 8, name: "火焰龙", hp: 500, maxHp: 500, attack: 50, image: '/images/enemy_blue.png' },
-      { id: 9, name: "冰霜巨龙", hp: 600, maxHp: 600, attack: 60, image: '/images/enemy_pink.png' }
+      { id: 7, name: "幼龙", hp: 400, maxHp: 400, attack: 40, image: './images/enemy_green.png' },
+      { id: 8, name: "火焰龙", hp: 500, maxHp: 500, attack: 50, image: './images/enemy_blue.png' },
+      { id: 9, name: "冰霜巨龙", hp: 600, maxHp: 600, attack: 60, image: './images/enemy_pink.png' }
     ],
     rewardMultiplier: 1.6
   },
@@ -381,8 +381,8 @@ const defenseCost = ref(15)
 const critRateCost = ref(30)
 
 // 图片资源（使用本地图片）
-const heroImage = '/images/hero.png'
-const heroAvatar = '/images/hero.png'
+const heroImage = './images/hero.png'
+const heroAvatar = './images/hero.png'
 
 const currentTarget = computed(() => {
   return enemies.value.find(enemy => enemy.hp > 0) || null
