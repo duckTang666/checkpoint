@@ -299,9 +299,9 @@ const levels = [
     level: 6,
     name: "沙漠遗迹",
     enemies: [
-      { id: 16, name: "沙蝎", hp: 3000, maxHp: 3000, attack: 150, image: '/images/enemy_green.png' },
-      { id: 17, name: "石像鬼", hp: 3500, maxHp: 3500, attack: 170, image: '/images/enemy_blue.png' },
-      { id: 18, name: "沙漠巨兽", hp: 4000, maxHp: 4000, attack: 190, image: '/images/enemy_pink.png' }
+      { id: 16, name: "沙蝎", hp: 800, maxHp: 800, attack: 80, image: './images/enemy_green.png' },
+      { id: 17, name: "石像鬼", hp: 1000, maxHp: 1000, attack: 90, image: './images/enemy_blue.png' },
+      { id: 18, name: "沙漠巨兽", hp: 1200, maxHp: 1200, attack: 100, image: './images/enemy_pink.png' }
     ],
     rewardMultiplier: 2.6
   },
@@ -309,9 +309,9 @@ const levels = [
     level: 7,
     name: "海底神殿",
     enemies: [
-      { id: 19, name: "海妖", hp: 5000, maxHp: 5000, attack: 220, image: '/images/enemy_blue.png' },
-      { id: 20, name: "深海巨鱿", hp: 6000, maxHp: 6000, attack: 240, image: '/images/enemy_green.png' },
-      { id: 21, name: "海龙王", hp: 7000, maxHp: 7000, attack: 260, image: '/images/enemy_pink.png' }
+      { id: 19, name: "海妖", hp: 1500, maxHp: 1500, attack: 120, image: './images/enemy_blue.png' },
+      { id: 20, name: "深海巨鱿", hp: 1800, maxHp: 1800, attack: 130, image: './images/enemy_green.png' },
+      { id: 21, name: "海龙王", hp: 2000, maxHp: 2000, attack: 140, image: './images/enemy_pink.png' }
     ],
     rewardMultiplier: 3.0
   },
@@ -319,9 +319,9 @@ const levels = [
     level: 8,
     name: "天空之城",
     enemies: [
-      { id: 22, name: "风精灵", hp: 9000, maxHp: 9000, attack: 300, image: '/images/enemy_green.png' },
-      { id: 23, name: "雷鸟", hp: 11000, maxHp: 11000, attack: 320, image: '/images/enemy_blue.png' },
-      { id: 24, name: "天空巨龙", hp: 13000, maxHp: 13000, attack: 340, image: '/images/enemy_pink.png' }
+      { id: 22, name: "风精灵", hp: 2500, maxHp: 2500, attack: 150, image: './images/enemy_green.png' },
+      { id: 23, name: "雷鸟", hp: 3000, maxHp: 3000, attack: 160, image: './images/enemy_blue.png' },
+      { id: 24, name: "天空巨龙", hp: 3500, maxHp: 3500, attack: 170, image: './images/enemy_pink.png' }
     ],
     rewardMultiplier: 3.4
   },
@@ -329,9 +329,9 @@ const levels = [
     level: 9,
     name: "地狱边境",
     enemies: [
-      { id: 25, name: "小恶魔", hp: 16000, maxHp: 16000, attack: 380, image: '/images/enemy_blue.png' },
-      { id: 26, name: "地狱犬", hp: 19000, maxHp: 19000, attack: 400, image: '/images/enemy_green.png' },
-      { id: 27, name: "恶魔领主", hp: 22000, maxHp: 22000, attack: 420, image: '/images/enemy_pink.png' }
+      { id: 25, name: "小恶魔", hp: 3000, maxHp: 3000, attack: 150, image: './images/enemy_blue.png' },
+      { id: 26, name: "地狱犬", hp: 3500, maxHp: 3500, attack: 160, image: './images/enemy_green.png' },
+      { id: 27, name: "恶魔领主", hp: 4000, maxHp: 4000, attack: 170, image: './images/enemy_pink.png' }
     ],
     rewardMultiplier: 3.8
   },
@@ -339,9 +339,9 @@ const levels = [
     level: 10,
     name: "魔王城堡",
     enemies: [
-      { id: 28, name: "魔将", hp: 30000, maxHp: 30000, attack: 500, image: '/images/enemy_green.png' },
-      { id: 29, name: "暗黑骑士", hp: 35000, maxHp: 35000, attack: 550, image: '/images/enemy_blue.png' },
-      { id: 30, name: "魔王", hp: 40000, maxHp: 40000, attack: 600, image: '/images/enemy_pink.png' }
+      { id: 28, name: "魔将", hp: 3000, maxHp: 3000, attack: 160, image: './images/enemy_green.png' },
+      { id: 29, name: "暗黑骑士", hp: 3500, maxHp: 3500, attack: 170, image: './images/enemy_blue.png' },
+      { id: 30, name: "魔王", hp: 4000, maxHp: 4000, attack: 180, image: './images/enemy_pink.png' }
     ],
     rewardMultiplier: 4.5
   }
