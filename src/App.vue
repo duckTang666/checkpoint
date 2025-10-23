@@ -155,6 +155,48 @@
       </div>
     </div>
 
+    <!-- 策略选择区域 -->
+    <section class="strategy-section card">
+      <h2>战斗策略 <span class="current-strategy-indicator">当前: {{ 
+        currentStrategy === 'balanced' ? '⚖️ 平衡策略' : 
+        currentStrategy === 'aggressive' ? '⚔️ 进攻策略' : 
+        currentStrategy === 'defensive' ? '🛡️ 防御策略' : 
+        '💥 暴击策略'
+      }}</span></h2>
+      <div class="strategy-buttons">
+        <button class="strategy-btn" :class="{ active: currentStrategy === 'balanced' }" @click="setStrategy('balanced')">
+          ⚖️ 平衡策略
+          <small>攻防均衡</small>
+        </button>
+        <button class="strategy-btn" :class="{ active: currentStrategy === 'aggressive' }" @click="setStrategy('aggressive')">
+          ⚔️ 进攻策略
+          <small>攻击+20%，防御-10%</small>
+        </button>
+        <button class="strategy-btn" :class="{ active: currentStrategy === 'defensive' }" @click="setStrategy('defensive')">
+          🛡️ 防御策略
+          <small>防御+20%，攻击-10%</small>
+        </button>
+        <button class="strategy-btn" :class="{ active: currentStrategy === 'critical' }" @click="setStrategy('critical')">
+          💥 暴击策略
+          <small>暴击率+30%，攻击-15%</small>
+        </button>
+      </div>
+      <div class="strategy-effects" v-if="currentStrategy !== 'balanced'">
+        <h4>当前策略效果:</h4>
+        <div class="effect-list">
+          <span v-if="strategyMultipliers[currentStrategy].attack !== 1">
+            {{ strategyMultipliers[currentStrategy].attack > 1 ? '攻击力+' : '攻击力-' }}{{ Math.abs(strategyMultipliers[currentStrategy].attack * 100 - 100).toFixed(0) }}%
+          </span>
+          <span v-if="strategyMultipliers[currentStrategy].defense !== 1">
+            {{ strategyMultipliers[currentStrategy].defense > 1 ? '防御力+' : '防御力-' }}{{ Math.abs(strategyMultipliers[currentStrategy].defense * 100 - 100).toFixed(0) }}%
+          </span>
+          <span v-if="strategyMultipliers[currentStrategy].critRate !== 1">
+            {{ strategyMultipliers[currentStrategy].critRate > 1 ? '暴击率+' : '暴击率-' }}{{ Math.abs(strategyMultipliers[currentStrategy].critRate * 100 - 100).toFixed(0) }}%
+          </span>
+        </div>
+      </div>
+    </section>
+
     <!-- 原有技能和装备区域 -->
     <section class="skills-section">
       <h2>技能系统</h2>
@@ -164,6 +206,7 @@
           <div class="skill-info">
             <div>消耗: {{ skill.cost }}金币</div>
             <div>冷却: {{ skill.cooldown }}秒</div>
+            <div v-if="skill.effect">{{ skill.effect }}</div>
           </div>
           <button 
             class="btn btn-secondary"
@@ -399,11 +442,75 @@ const showUpgradeModal = ref(false)
 
 // 原有技能系统
 const skills = ref([
-  { name: '强力一击', cost: 30, cooldown: 5, cooldownRemaining: 0 },
-  { name: '防御强化', cost: 25, cooldown: 8, cooldownRemaining: 0 },
-  { name: '治疗术', cost: 40, cooldown: 10, cooldownRemaining: 0 },
-  { name: '暴击提升', cost: 35, cooldown: 6, cooldownRemaining: 0 }
+  { name: '强力一击', cost: 30, cooldown: 5, cooldownRemaining: 0, effect: '造成150%伤害' },
+  { name: '防御强化', cost: 25, cooldown: 8, cooldownRemaining: 0, effect: '防御力提升50%，持续3回合' },
+  { name: '治疗术', cost: 40, cooldown: 10, cooldownRemaining: 0, effect: '恢复30%最大生命值' },
+  { name: '暴击提升', cost: 35, cooldown: 6, cooldownRemaining: 0, effect: '暴击率提升100%，持续2回合' }
 ])
+
+// 战斗策略系统
+const currentStrategy = ref('balanced')
+const strategyMultipliers = {
+  balanced: { attack: 1.0, defense: 1.0, critRate: 1.0 },
+  aggressive: { attack: 1.2, defense: 0.9, critRate: 1.0 },
+  defensive: { attack: 0.9, defense: 1.2, critRate: 1.0 },
+  critical: { attack: 0.85, defense: 1.0, critRate: 1.3 }
+}
+
+// 设置战斗策略
+const setStrategy = (strategy) => {
+  currentStrategy.value = strategy
+  console.log(`切换战斗策略为: ${strategy}`)
+  
+  // 显示策略切换提示
+  const strategyNames = {
+    balanced: '平衡策略',
+    aggressive: '进攻策略', 
+    defensive: '防御策略',
+    critical: '暴击策略'
+  }
+  
+  const multiplier = strategyMultipliers[strategy]
+  console.log(`攻击力加成: ${(multiplier.attack * 100 - 100).toFixed(0)}%`)
+  console.log(`防御力加成: ${(multiplier.defense * 100 - 100).toFixed(0)}%`)
+  console.log(`暴击率加成: ${(multiplier.critRate * 100 - 100).toFixed(0)}%`)
+}
+
+// 特殊能力系统
+const specialAbilities = ref([
+  { 
+    name: '时间暂停', 
+    description: '暂停敌人行动2回合', 
+    cost: 100, 
+    cooldown: 15, 
+    cooldownRemaining: 0 
+  },
+  { 
+    name: '吸血攻击', 
+    description: '攻击时恢复造成伤害的30%生命值', 
+    cost: 80, 
+    cooldown: 10, 
+    cooldownRemaining: 0 
+  },
+  { 
+    name: '护盾术', 
+    description: '获得一个吸收500点伤害的护盾', 
+    cost: 120, 
+    cooldown: 12, 
+    cooldownRemaining: 0 
+  },
+  { 
+    name: '狂暴模式', 
+    description: '攻击力翻倍，但防御力减半，持续3回合', 
+    cost: 150, 
+    cooldown: 20, 
+    cooldownRemaining: 0 
+  }
+])
+
+// 状态效果系统
+const statusEffects = ref([])
+const heroShield = ref(0) // 护盾值
 
 // 装备系统
 const equipmentSlots = ref([
@@ -412,29 +519,37 @@ const equipmentSlots = ref([
   { type: 'accessory', name: '饰品', equipped: null }
 ])
 
-// 可用的装备列表
+// 可用的装备列表（增强版）
 const availableEquipment = ref([
   // 武器
-  { id: 1, type: 'weapon', name: '木剑', attack: 5, defense: 0, critRate: 0, price: 50 },
-  { id: 2, type: 'weapon', name: '铁剑', attack: 10, defense: 0, critRate: 0.02, price: 100 },
-  { id: 3, type: 'weapon', name: '钢剑', attack: 15, defense: 0, critRate: 0.05, price: 200 },
-  { id: 4, type: 'weapon', name: '魔法剑', attack: 20, defense: 5, critRate: 0.08, price: 400 },
-  { id: 5, type: 'weapon', name: '圣剑', attack: 30, defense: 10, critRate: 0.1, price: 800 },
+  { id: 1, type: 'weapon', name: '木剑', attack: 5, defense: 0, critRate: 0, price: 50, specialEffect: '' },
+  { id: 2, type: 'weapon', name: '铁剑', attack: 10, defense: 0, critRate: 0.02, price: 100, specialEffect: '' },
+  { id: 3, type: 'weapon', name: '钢剑', attack: 15, defense: 0, critRate: 0.05, price: 200, specialEffect: '' },
+  { id: 4, type: 'weapon', name: '魔法剑', attack: 20, defense: 5, critRate: 0.08, price: 400, specialEffect: '攻击附带魔法伤害' },
+  { id: 5, type: 'weapon', name: '圣剑', attack: 30, defense: 10, critRate: 0.1, price: 800, specialEffect: '对恶魔系敌人伤害+50%' },
+  { id: 16, type: 'weapon', name: '吸血剑', attack: 25, defense: 0, critRate: 0.06, price: 600, specialEffect: '攻击时恢复10%伤害的生命值' },
+  { id: 17, type: 'weapon', name: '冰霜剑', attack: 22, defense: 3, critRate: 0.07, price: 500, specialEffect: '有几率冻结敌人1回合' },
   
   // 护甲
-  { id: 6, type: 'armor', name: '布甲', attack: 0, defense: 5, critRate: 0, price: 40 },
-  { id: 7, type: 'armor', name: '皮甲', attack: 0, defense: 10, critRate: 0, price: 80 },
-  { id: 8, type: 'armor', name: '锁子甲', attack: 0, defense: 15, critRate: 0, price: 160 },
-  { id: 9, type: 'armor', name: '板甲', attack: 0, defense: 25, critRate: 0, price: 320 },
-  { id: 10, type: 'armor', name: '龙鳞甲', attack: 5, defense: 30, critRate: 0.03, price: 640 },
+  { id: 6, type: 'armor', name: '布甲', attack: 0, defense: 5, critRate: 0, price: 40, specialEffect: '' },
+  { id: 7, type: 'armor', name: '皮甲', attack: 0, defense: 10, critRate: 0, price: 80, specialEffect: '' },
+  { id: 8, type: 'armor', name: '锁子甲', attack: 0, defense: 15, critRate: 0, price: 160, specialEffect: '' },
+  { id: 9, type: 'armor', name: '板甲', attack: 0, defense: 20, critRate: 0, price: 320, specialEffect: '受到物理伤害减少10%' },
+  { id: 10, type: 'armor', name: '龙鳞甲', attack: 0, defense: 30, critRate: 0, price: 640, specialEffect: '免疫火焰伤害' },
+  { id: 18, type: 'armor', name: '魔法袍', attack: 5, defense: 12, critRate: 0.03, price: 300, specialEffect: '魔法抗性+20%' },
+  { id: 19, type: 'armor', name: '疾风甲', attack: 0, defense: 18, critRate: 0.04, price: 280, specialEffect: '闪避率+10%' },
   
   // 饰品
-  { id: 11, type: 'accessory', name: '铜戒指', attack: 2, defense: 2, critRate: 0.01, price: 30 },
-  { id: 12, type: 'accessory', name: '银戒指', attack: 4, defense: 4, critRate: 0.02, price: 60 },
-  { id: 13, type: 'accessory', name: '金戒指', attack: 6, defense: 6, critRate: 0.04, price: 120 },
-  { id: 14, type: 'accessory', name: '水晶项链', attack: 8, defense: 8, critRate: 0.06, price: 240 },
-  { id: 15, type: 'accessory', name: '王者之戒', attack: 15, defense: 15, critRate: 0.1, price: 480 }
+  { id: 11, type: 'accessory', name: '铜戒指', attack: 2, defense: 2, critRate: 0.01, price: 30, specialEffect: '' },
+  { id: 12, type: 'accessory', name: '银戒指', attack: 4, defense: 4, critRate: 0.02, price: 60, specialEffect: '' },
+  { id: 13, type: 'accessory', name: '金戒指', attack: 6, defense: 6, critRate: 0.04, price: 120, specialEffect: '金币获取+10%' },
+  { id: 14, type: 'accessory', name: '水晶项链', attack: 8, defense: 8, critRate: 0.06, price: 240, specialEffect: '经验获取+15%' },
+  { id: 15, type: 'accessory', name: '王者之戒', attack: 15, defense: 15, critRate: 0.1, price: 480, specialEffect: '全属性+5%' },
+  { id: 20, type: 'accessory', name: '幸运护符', attack: 3, defense: 3, critRate: 0.08, price: 200, specialEffect: '暴击伤害+25%' },
+  { id: 21, type: 'accessory', name: '生命宝石', attack: 0, defense: 0, critRate: 0, price: 150, specialEffect: '生命值上限+100' }
 ])
+
+
 
 // 装备效果计算
 const equipmentAttackBonus = computed(() => {
@@ -455,10 +570,21 @@ const equipmentCritRateBonus = computed(() => {
   }, 0)
 })
 
-// 更新总属性计算
-const totalAttack = computed(() => baseAttack.value + attackBonus.value + equipmentAttackBonus.value)
-const totalDefense = computed(() => defense.value + equipmentDefenseBonus.value)
-const totalCritRate = computed(() => critRate.value + equipmentCritRateBonus.value)
+// 更新总属性计算（应用策略加成）
+const totalAttack = computed(() => {
+  const baseValue = baseAttack.value + attackBonus.value + equipmentAttackBonus.value
+  return Math.floor(baseValue * strategyMultipliers[currentStrategy.value].attack)
+})
+
+const totalDefense = computed(() => {
+  const baseValue = defense.value + equipmentDefenseBonus.value
+  return Math.floor(baseValue * strategyMultipliers[currentStrategy.value].defense)
+})
+
+const totalCritRate = computed(() => {
+  const baseValue = critRate.value + equipmentCritRateBonus.value
+  return Math.min(baseValue * strategyMultipliers[currentStrategy.value].critRate, 0.95)
+})
 
 // 自动战斗状态
 const autoBattle = ref(false)
@@ -606,6 +732,12 @@ const performAttack = () => {
   target.hp = Math.max(0, target.hp - damage)
 
   showDamageFeedback(damage, isCritical)
+  
+  // 显示策略加成信息
+  const strategyInfo = strategyMultipliers[currentStrategy.value]
+  console.log(`攻击伤害: ${damage} (${isCritical ? '暴击！' : '普通'})`)
+  console.log(`当前策略: ${currentStrategy.value}`)
+  console.log(`攻击加成: ${(strategyInfo.attack * 100 - 100).toFixed(0)}%, 暴击加成: ${(strategyInfo.critRate * 100 - 100).toFixed(0)}%`)
 
   // 击杀奖励
   if (target && target.hp <= 0 && target.hp > -1) {
@@ -643,6 +775,7 @@ const enemyAttack = () => {
   // 触发敌人攻击动画
   triggerEnemyAttackAnimation()
   
+  // 应用策略加成到防御计算
   const enemyDamage = Math.max(target.attack - totalDefense.value, 1)
   heroHp.value = Math.max(0, heroHp.value - enemyDamage)
   
@@ -652,6 +785,7 @@ const enemyAttack = () => {
   addDamageNumber(enemyDamage, randomX, randomY, false)
   
   console.log(`${target.name}对你造成${enemyDamage}点伤害，剩余HP: ${heroHp.value}`)
+  console.log(`当前策略: ${currentStrategy.value}, 防御加成: ${(strategyMultipliers[currentStrategy.value].defense * 100 - 100).toFixed(0)}%`)
   
   // 检查主角是否死亡
   if (heroHp.value <= 0) {
@@ -1410,6 +1544,101 @@ onMounted(() => {
   text-align: center;
   font-weight: bold;
   color: #333;
+}
+
+/* 战斗策略样式 */
+.strategy-section {
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 20px;
+  padding: 30px;
+  margin-bottom: 30px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+}
+
+.strategy-section h2 {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  color: #333;
+}
+
+.current-strategy-indicator {
+  font-size: 1rem;
+  color: #4a90e2;
+  font-weight: normal;
+  background: rgba(74, 144, 226, 0.1);
+  padding: 5px 12px;
+  border-radius: 20px;
+  border: 1px solid #4a90e2;
+}
+
+.strategy-buttons {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.strategy-btn {
+  background: rgba(255, 255, 255, 0.8);
+  border: 2px solid #ddd;
+  border-radius: 12px;
+  padding: 15px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-align: center;
+  font-size: 1rem;
+  font-weight: bold;
+  color: #333;
+}
+
+.strategy-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+  border-color: #4a90e2;
+}
+
+.strategy-btn.active {
+  background: rgba(74, 144, 226, 0.1);
+  border-color: #4a90e2;
+  color: #4a90e2;
+}
+
+.strategy-btn small {
+  display: block;
+  font-size: 0.8rem;
+  color: #666;
+  margin-top: 5px;
+  font-weight: normal;
+}
+
+.strategy-effects {
+  background: rgba(74, 144, 226, 0.05);
+  border-radius: 12px;
+  padding: 15px;
+  border: 1px solid rgba(74, 144, 226, 0.2);
+}
+
+.strategy-effects h4 {
+  color: #4a90e2;
+  margin-bottom: 10px;
+  font-size: 0.9rem;
+}
+
+.effect-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.effect-list span {
+  background: rgba(74, 144, 226, 0.1);
+  border-radius: 6px;
+  padding: 4px 8px;
+  font-size: 0.8rem;
+  color: #4a90e2;
+  font-weight: bold;
 }
 
 /* 装备商店样式 */
